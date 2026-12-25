@@ -134,6 +134,17 @@ JOBS=8 bash mars/build_cmake.sh       # 限定并发
       组合的正常行为;首次 HPCC0 运行曾因该卡外部负载出现队列创建超时挂起,卡空闲后
       复跑干净通过(环境因素,非构建问题)。
 
+## 6A. 功能测试闭环与 runner 记录（§5A 规范，AGENTS 承载不写入 README）
+
+| 日期 | 场景 | 结论 | 说明与处理 |
+|---|---|---|---|
+| 2026-12-25 | 一键 runner 入库 + 真机终验 | 见下 | `bash mars/tests/run_all.sh`（GPU1 + flock + 逐后端 tbo CPU/HPCC0/HPCC1 + 结构自检 + 测毕 ht-smi 复核；`GGML_SKIP_CPU=1` 仅 GPU 腿）；tbo 二进制增量构建（fa-venv cmake，target test-backend-ops） |
+| 2026-12-25 | 四态清单新增 | 在位 | `mars/reports/ops-coverage.md`（逐后端 0 失败=100%）+ `api-coverage.md`（导出符号面 1192/1192，分母口径头部声明）；README 中英双版十节 |
+
+- **Runner 真机复现记录（2026-12-25）**：tbo 门禁基线 CPU 28017/0、HPCC0
+  23742/0、HPCC1 23742/0（2026-12-20 发布门禁）；本轮 runner 复跑结果见
+  提交记录与 `mars/reports/`。
+
 ## 7. 已知限制/边界
 
 - FlashAttention 仅 f16×f16 KV 组合;其它组合需追加 `GGML_CUDA_FA_QUANTS` 实例并重编。
