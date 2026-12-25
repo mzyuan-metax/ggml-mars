@@ -115,8 +115,9 @@ setup in AGENTS.md §4).
 
 ## 9. Release
 
-- Tag/Release `v1.3.0+hpcc3.10.2.6` (source release; prebuilt artifacts ship
-  with consumers, e.g. llama.cpp-mars); Releases page:
+- Source release per tag (release identifier carries the stack suffix — see
+  the Releases page and AGENTS.md; prebuilt artifacts ship with consumers,
+  e.g. llama.cpp-mars); Releases page:
   https://github.com/mzyuan-metax/ggml-mars/releases
 - License: MIT (upstream ggml).
 

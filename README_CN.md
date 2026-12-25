@@ -106,8 +106,8 @@ tbo 门禁（第 6 节）验证。动态后端加载冒烟：
 
 ## 9. Release 情况
 
-- tag/Release `v1.3.0+hpcc3.10.2.6`（源码发布；预编译产物随消费方
-  llama.cpp-mars 等交付）；Releases 页：
+- 源码发布按 tag（发布标识含栈后缀——见 Releases 页与 AGENTS.md；预编译产物
+  随消费方 llama.cpp-mars 等交付）；Releases 页：
   https://github.com/mzyuan-metax/ggml-mars/releases
 - 许可：MIT（上游 ggml）。
 
